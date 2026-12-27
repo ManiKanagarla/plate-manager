@@ -2829,6 +2829,17 @@ async function shareCustomerCard(id) {
     document.body.appendChild(cardEl);
     showToast('Generating preview...');
 
+    // Wait for all images to load before capturing
+    await new Promise(resolve => {
+        const imgs = cardEl.querySelectorAll('img');
+        if (!imgs.length) return resolve();
+        let loaded = 0;
+        imgs.forEach(img => {
+            if (img.complete) { if (++loaded === imgs.length) resolve(); }
+            else { img.onload = img.onerror = () => { if (++loaded === imgs.length) resolve(); }; }
+        });
+    });
+
     try {
         const canvas = await html2canvas(cardEl.firstElementChild, {
             scale: 2,
