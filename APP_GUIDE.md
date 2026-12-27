@@ -208,10 +208,14 @@ Customer detail modal:
 
 Share Payment Card:
 - Generates PNG image using html2canvas
-- Card shows: Customer details, Last payment (date + amount),
+- Card shows: Shop name (with Bill Generated date), Customer details,
   Pending amount, Pending bills table (date + plate types + amount)
-- Mobile: Web Share API -> WhatsApp native share
-- Desktop: Downloads PNG
+- Shares TWO images together via Web Share API:
+  1. Payment card PNG (bill details only)
+  2. PhonePe QR image (phonepe-qr.jpeg, embedded as base64 const PHONEPE_QR_DATA_URL)
+- Mobile: Web Share API -> WhatsApp native share (both images in one share)
+- Desktop: Downloads both images (500ms apart)
+- QR image is NOT embedded inside the card — shared as a clean separate image for easy scanning
 
 ---
 
@@ -401,6 +405,15 @@ Total bundles = sum of all item bundles (used for stock tracking)
 - No delivery route / map view
 - No GST tracking
 - No supplier management page (supplier info only inside stock entries)
+
+---
+
+## Completed Features (Added Dec 2026)
+
+- Payment card now shares TWO images: bill details card + PhonePe QR scanner (separate, clean image)
+- PhonePe QR (phonepe-qr.jpeg) embedded as base64 const in JS — no external URL dependency
+- Payment card header: shop name font reduced, Bill Generated date added below name, footer removed
+- html2canvas waits for all images to load before capture to prevent blank image rendering
 
 ---
 
